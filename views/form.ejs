@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Message</title>
+  <link rel="stylesheet" href="/form.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+        <a class="brand" href="/">Messages</a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a class="nav-button <%= currentPage === 'home' ? 'active' : '' %>" href="/"<% if (currentPage === 'home') { %> aria-current="page"<% } %>>Home</a>
+            <a class="nav-button <%= currentPage === 'new' ? 'active' : '' %>" href="/new"<% if (currentPage === 'new') { %> aria-current="page"<% } %>>New</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">MESSAGE BOARD</p>
+          <h1>Write a message</h1>
+          <p class="subtitle">Share something with everyone.</p>
+        </div>
+      </section>
+
+      <% if (error) { %>
+        <p class="form-error" role="alert"><%= error %></p>
+      <% } %>
+
+      <form class="message-form" action="/new" method="POST">
+        <div class="form-field">
+          <label for="user">Your name</label>
+          <input type="text" id="user" name="user" placeholder="Enter your name" autocomplete="name" required>
+        </div>
+
+        <div class="form-field">
+          <label for="text">Message</label>
+          <textarea id="text" name="text" rows="6" maxlength="1000" placeholder="Write your message..." required><%= values.text %></textarea>
+        </div>
+
+        <button class="post-button" type="submit">Post</button>
+      </form>
+    </main>
+  </div>
+</body>
+</html>

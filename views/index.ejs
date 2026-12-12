@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messages</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="Messages home">Messages</a>
+
+        <nav class="navigation" aria-label="Main navigation">
+            <a class="nav-button <%= currentPage === 'home' ? 'active' : '' %>" href="/"<% if (currentPage === 'home') { %> aria-current="page"<% } %>>Home</a>
+            <a class="nav-button <%= currentPage === 'new' ? 'active' : '' %>" href="/new"<% if (currentPage === 'new') { %> aria-current="page"<% } %>>New</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">INBOX</p>
+          <h1>All messages</h1>
+          <p class="subtitle">A shared space for your conversations.</p>
+        </div>
+        <span class="message-count"><%= messages.length %> messages</span>
+      </section>
+
+      <% if (messages.length === 0) { %>
+        <section class="empty-state">
+          <h2>No messages yet</h2>
+          <p>Start the conversation by posting the first message.</p>
+          <a class="empty-state-link" href="/new">Write a message</a>
+        </section>
+      <% } else { %>
+        <section class="message-list" aria-label="Messages">
+          <% messages.forEach((message) => { %>
+            <article class="message">
+              <div class="message-content">
+                <div class="message-meta">
+                  <h2 class="sender"><%= message.user %></h2>
+                  <time <%= message.addedAt ? `datetime="${message.addedAt}"` : "" %>>
+                    <%= message.addedAt.toLocaleString("en-IN", {
+                        day: "2-digit",
+                        month: "short",
+                        year: "numeric",
+                        hour: "numeric",
+                        minute: "2-digit",
+                        hour12: true
+                    }) %>
+                  </time>
+                </div>
+                <p><%= message.text %></p>
+                <a class="open-message-link" href="/messages/<%= message.id %>">Open message</a>
+              </div>
+            </article>
+          <% }); %>
+        </section>
+      <% } %>
+    </main>
+  </div>
+</body>
+</html>

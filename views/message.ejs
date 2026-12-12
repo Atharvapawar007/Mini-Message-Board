@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Message from <%= message.user %></title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Messages home">Messages</a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a class="nav-button active" href="/" aria-current="page">Home</a>
+        <a class="nav-button" href="/new">New</a>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">MESSAGE DETAILS</p>
+          <h1>Message</h1>
+          <p class="subtitle">A closer look at this message.</p>
+        </div>
+      </section>
+
+      <article class="message-detail">
+        <div class="message-meta">
+          <h2 class="sender"><%= message.user %></h2>
+          <time <%= message.addedAt ? `datetime="${message.addedAt}"` : "" %>>
+            <%= message.addedAt.toLocaleString("en-IN", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+                hour: "numeric",
+                minute: "2-digit",
+                hour12: true
+            }) %>
+          </time>
+        </div>
+        <p class="message-detail-text"><%= message.text %></p>
+      </article>
+
+      <a class="back-link" href="/">&larr; Back to all messages</a>
+    </main>
+  </div>
+</body>
+</html>
